@@ -759,9 +759,12 @@ body {
   flex: 2;
 }
 
-.about-block,
+.about-block {
+  margin-bottom: 0;
+}
+
 .dept-block {
-  margin-bottom: 80px;
+  margin-top: 80px;
 }
 
 h2 {
@@ -798,12 +801,12 @@ h2 {
   box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
-/* DEPARTMENT ROW: photo kept at its true 4:3 landscape ratio (not
-   stretched to the paragraph's height) so it stays wide/short and never
-   crops anyone out, while still sitting comfortably beside the text. */
+/* DEPARTMENT ROW: full-width block below the About+Key Dates row, so the
+   photo keeps its true 4:3 landscape ratio (not stretched to any sidebar)
+   and never crops anyone out. */
 .dept-row {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: 0.9fr 1.1fr;
   gap: 40px;
   align-items: center;
 }
