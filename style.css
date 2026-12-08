@@ -751,7 +751,7 @@ body {
 .main-wrapper {
   display: flex;
   gap: 60px;
-  align-items: stretch;
+  align-items: flex-start;
 }
 
 /* LEFT CONTENT */
@@ -791,6 +791,11 @@ h2 {
 
 .image {
   flex: 1;
+}
+
+.image img.dept-photo {
+  height: auto;
+  object-fit: contain;
 }
 
 .image img {
