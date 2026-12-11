@@ -261,13 +261,12 @@
 <style id="tk-style">
   .tk-list { max-width: 980px; margin: 30px auto 40px; display: flex; flex-direction: column; gap: 16px; }
   .tk-item { width: 100%; }
-  .tk-item:nth-child(even) { padding-left: 36px; }
-  .tk-item summary { list-style: none; cursor: pointer; position: relative; display: flex; align-items: center; gap: 18px; padding: 18px 70px 18px 28px; background: linear-gradient(135deg, #0a5c4d, #0d9488); color: #ffffff; font-weight: 700; font-size: 17px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 50%, calc(100% - 46px) 100%, 0 100%); border-radius: 8px 0 0 8px; box-shadow: 0 10px 24px rgba(10,92,77,0.22); transition: transform .25s ease, background .25s ease; }
+  .tk-item summary { list-style: none; cursor: pointer; position: relative; display: flex; align-items: center; gap: 18px; padding: 18px 70px 18px 28px; background: linear-gradient(135deg, #2f4f4f, #3f6b69); color: #ffffff; font-weight: 700; font-size: 17px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 50%, calc(100% - 46px) 100%, 0 100%); border-radius: 8px 0 0 8px; box-shadow: 0 10px 24px rgba(10,92,77,0.22); transition: transform .25s ease, background .25s ease; }
   .tk-item summary::-webkit-details-marker { display: none; }
-  .tk-item summary:hover { transform: translateX(6px); background: linear-gradient(135deg, #0c4a6e, #0d9488); }
+  .tk-item summary:hover { transform: translateX(6px); background: linear-gradient(135deg, #3f6b69, #517f7b); }
   .tk-item summary::after { content: '+'; position: absolute; right: 60px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; }
   .tk-item[open] summary::after { content: '\2212'; }
-  .tk-label { flex-shrink: 0; background: #fbbf24; color: #0f172a; padding: 5px 12px; border-radius: 30px; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
+  .tk-label { flex-shrink: 0; background: #e9d8a6; color: #334155; padding: 5px 12px; border-radius: 30px; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
   .tk-title { flex: 1; }
   .tk-body { margin-top: 14px; background: #ffffff; border-radius: 18px; padding: 26px 28px; box-shadow: 0 16px 36px rgba(15,23,42,0.10); border: 1px solid #e2e8f0; overflow: hidden; }
   .tk-photo { width: 100%; max-height: 300px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
@@ -275,13 +274,13 @@
   .tk-body p { font-size: 16px; line-height: 1.8; color: #475569; margin-bottom: 10px; }
   .tk-body .tk-more { font-style: italic; color: #0d9488; }
   @keyframes tkOpen { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-  @media (max-width: 640px) { .tk-item:nth-child(even) { padding-left: 0; } .tk-item summary { font-size: 15px; padding-right: 56px; } }
+  @media (max-width: 640px) { .tk-item summary { font-size: 15px; padding-right: 56px; } }
 </style>
 <style id="tk-anim-style">
   .tk-anim .tk-item { opacity: 0; transform: translateX(-70px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .tk-anim .tk-item:nth-child(even) { transform: translateX(70px); }
+  .tk-anim .tk-item:nth-child(even) { transform: translateX(-70px); }
   .tk-anim .tk-item.in { opacity: 1; transform: none; }
-  .tk-special summary { background: linear-gradient(135deg, #0c4a6e, #1d4ed8) !important; }
+  .tk-special summary { background: linear-gradient(135deg, #334e68, #486581) !important; }
   @media (prefers-reduced-motion: reduce) { .tk-anim .tk-item { opacity: 1 !important; transform: none !important; transition: none !important; } }
 </style>
 <script>
