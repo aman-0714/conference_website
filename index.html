@@ -160,7 +160,7 @@
 
 <!-- WHATSAPP GROUP FOR REGISTERED AUTHORS (right after the hero timer) -->
 <section class="wa-section">
-  <div class="wa-card">
+  <div class="wa-card" data-aos="fade-up">
     <div class="wa-text">
       <div class="wa-tags">
         <span class="wa-tag">📢 Announcement</span>
@@ -214,7 +214,7 @@
     <p class="lu-sub">Announcements, notices and opportunities for IIPESS 2027.</p>
   </div>
 
-  <div class="lu-panel">
+  <div class="lu-panel" data-aos="zoom-in">
     <div class="lu-bar">
       <div class="lu-bar-title"><span class="lu-bar-ico">📢</span> Latest Updates <span class="lu-live-dot"></span></div>
       <div class="lu-controls">
@@ -407,15 +407,15 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
 
       <!-- ABOUT SECTION -->
       <div class="about-block">
-        <h2>About NIT Jalandhar</h2>
+        <h2 data-aos="fade-up">About NIT Jalandhar</h2>
 
         <div class="content-row">
-          <div class="text">
+          <div class="text" data-aos="fade-up" data-aos-delay="150">
             <p align="justify">Dr. B. R. Ambedkar National Institute of Technology Jalandhar is among the 31 NITs established by Ministry of Education (earlier MHRD), Govt. of India. The Institute came into existence in the year 1987 (earlier Regional Engineering College, Jalandhar) and obtained the status "Institute of National Importance" by Act of Parliament 2007. The institute is offering B.Tech., M.Sc., M.Tech., and Ph.D. programmes in various disciplines. It includes Electrical Engineering, Instrumentation and Control Engineering, Electronics and Communication Engineering, Biotechnology, Chemical Engineering, Civil Engineering, Computer Science and Engineering, Industrial and Production Engineering, Information Technology, Mechanical Engineering, Textile Technology, etc.NIT Jalandhar achieved an impressive 46th rank in the NIRF Engineering Rankings 2023, reflecting its strong academic and research excellence.
 
           </div>
 
-          <div class="image">
+          <div class="image" data-aos="zoom-in" data-aos-delay="250">
             <img src="college.png"
                  alt="NIT Jalandhar">
           </div>
@@ -429,22 +429,22 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
 
 
     <!-- RIGHT SIDE (SINGLE EXTENDED KEY DATES) -->
-    <div class="key-dates">
+    <div class="key-dates" data-aos="fade-up">
 
       <h3>Key Dates</h3>
       <p class="timeline">IIPESS 2027 Timeline</p>
 
-      <div class="date-box">
+      <div class="date-box" data-aos="fade-up" data-aos-delay="0">
         <h4>Opening Paper Submission</h4>
         <span class="red">Aug 14, 2026</span>
       </div>
 
-      <div class="date-box">
+      <div class="date-box" data-aos="fade-up" data-aos-delay="80">
         <h4>Paper Submission Deadline</h4>
         <span class="yellow">Dec 15, 2026</span>
       </div>
 
-      <div class="date-box">
+      <div class="date-box" data-aos="fade-up" data-aos-delay="160">
         <h4>Acceptance Notification</h4>
         <span class="red">Dec 25, 2026</span>
       </div>
@@ -454,12 +454,12 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
         <span class="yellow">Jan 15, 2027</span>
       </div>
 
-      <div class="date-box">
+      <div class="date-box" data-aos="fade-up" data-aos-delay="240">
         <h4>Registration Deadline</h4>
         <span class="red">Feb 15, 2027</span>
       </div>
 
-      <div class="date-box">
+      <div class="date-box" data-aos="fade-up" data-aos-delay="320">
         <h4>Conference Dates</h4>
         <span class="yellow">March 26–28, 2027</span>
       </div>
@@ -644,7 +644,7 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
   .hero .countdown div { padding: 9px 14px; min-width: 84px; border-radius: 12px; }
   .hero .countdown span { font-size: 22px; }
   .hero .countdown p { font-size: 12px; margin: 2px 0 0; }
-  .hero .dots { bottom: 14px; }
+  .hero .dots { display: none; }
 
   /* Scroll reveal: sections fade up as they enter the viewport */
   .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -664,7 +664,7 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
 </style>
 <script>
   (function () {
-    var targets = document.querySelectorAll('.about-block, .dept-block, .key-dates, .organizers-section, .latest-updates, .submit-cta');
+    var targets = document.querySelectorAll('.dept-block, .organizers-section, .latest-updates, .submit-cta');
     if (!('IntersectionObserver' in window)) { return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -688,5 +688,10 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
 <style id="about-anchor">
   #about { scroll-margin-top: 130px; }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 80 });
+</script>
 </body>
 </html>
