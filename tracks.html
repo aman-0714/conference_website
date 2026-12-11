@@ -261,9 +261,9 @@
 <style id="tk-style">
   .tk-list { max-width: 980px; margin: 30px auto 40px; display: flex; flex-direction: column; gap: 16px; }
   .tk-item { width: 100%; }
-  .tk-item summary { list-style: none; cursor: pointer; position: relative; display: flex; align-items: center; gap: 18px; padding: 18px 70px 18px 28px; background: linear-gradient(135deg, #2f4f4f, #3f6b69); color: #ffffff; font-weight: 700; font-size: 17px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 50%, calc(100% - 46px) 100%, 0 100%); border-radius: 8px 0 0 8px; box-shadow: 0 10px 24px rgba(10,92,77,0.22); transition: transform .25s ease, background .25s ease; }
+  .tk-item summary { list-style: none; cursor: pointer; position: relative; display: flex; align-items: center; gap: 18px; padding: 18px 70px 18px 28px; background: linear-gradient(135deg, rgba(12,74,110,0.62), rgba(12,74,110,0.48)); color: #ffffff; font-weight: 700; font-size: 17px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 50%, calc(100% - 46px) 100%, 0 100%); border-radius: 8px 0 0 8px; box-shadow: 0 10px 24px rgba(10,92,77,0.22); transition: transform .25s ease, background .25s ease; }
   .tk-item summary::-webkit-details-marker { display: none; }
-  .tk-item summary:hover { transform: translateX(6px); background: linear-gradient(135deg, #3f6b69, #517f7b); }
+  .tk-item summary:hover { transform: translateX(6px); background: linear-gradient(135deg, rgba(12,74,110,0.78), rgba(12,74,110,0.62)); }
   .tk-item summary::after { content: '+'; position: absolute; right: 60px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; }
   .tk-item[open] summary::after { content: '\2212'; }
   .tk-label { flex-shrink: 0; background: #e9d8a6; color: #334155; padding: 5px 12px; border-radius: 30px; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
@@ -280,7 +280,7 @@
   .tk-anim .tk-item { opacity: 0; transform: translateX(-70px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   .tk-anim .tk-item:nth-child(even) { transform: translateX(-70px); }
   .tk-anim .tk-item.in { opacity: 1; transform: none; }
-  .tk-special summary { background: linear-gradient(135deg, #334e68, #486581) !important; }
+  .tk-special summary { background: linear-gradient(135deg, rgba(12,74,110,0.62), rgba(12,74,110,0.48)) !important; }
   @media (prefers-reduced-motion: reduce) { .tk-anim .tk-item { opacity: 1 !important; transform: none !important; transition: none !important; } }
 </style>
 <script>
