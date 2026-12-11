@@ -468,5 +468,54 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
   <hr>
 </footer>
 <script src="script.js"></script>
+<style id="quick-links-style">
+  .qlk-overlay { position: fixed; inset: 0; background: rgba(2,6,23,0.72); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+  .qlk-overlay.open { opacity: 1; visibility: visible; }
+  .qlk-modal { position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #0f172a; border: 1px solid #0d9488; border-radius: 22px; padding: 40px 32px 32px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.45); font-family: 'Poppins', sans-serif; transform: translateY(20px); transition: transform .3s ease; }
+  .qlk-overlay.open .qlk-modal { transform: translateY(0); }
+  .qlk-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 20px; cursor: pointer; line-height: 1; }
+  .qlk-close:hover { background: #334155; }
+  .qlk-icon { width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, #14b8a6, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 34px; box-shadow: 0 0 0 10px rgba(20,184,166,0.15); }
+  .qlk-modal h2 { color: #ffffff; font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .qlk-modal > p { color: #94a3b8; font-size: 15px; margin-bottom: 26px; }
+  .qlk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qlk-link { display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; border-radius: 14px; background: #1e293b; border: 1px solid #334155; color: #f1f5f9; text-decoration: none; font-weight: 600; font-size: 15px; transition: border-color .2s, transform .2s; }
+  .qlk-link:hover { border-color: #14b8a6; transform: translateY(-2px); }
+  .qlk-link span.qlk-ico { width: 38px; height: 38px; min-width: 38px; border-radius: 10px; background: linear-gradient(135deg, #0d9488, #1d4ed8); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  @media (max-width: 480px) { .qlk-grid { grid-template-columns: 1fr; } .qlk-modal { padding: 36px 20px 24px; } }
+</style>
+<!-- QUICK LINKS POPUP (shows on every visit to the home page) -->
+<div class="qlk-overlay" id="qlk-overlay" role="dialog" aria-modal="true" aria-labelledby="qlk-title">
+  <div class="qlk-modal">
+    <button class="qlk-close" id="qlk-close" aria-label="Close">&times;</button>
+    <div class="qlk-icon">⚡</div>
+    <h2 id="qlk-title">Quick Links</h2>
+    <p>Jump straight to what you need for IIPESS 2027</p>
+    <div class="qlk-grid">
+      <a class="qlk-link" href="tracks.html"><span class="qlk-ico">🧭</span>Conference Tracks</a>
+      <a class="qlk-link" href="technical-sessions.html"><span class="qlk-ico">📚</span>Technical Sessions</a>
+      <a class="qlk-link" href="keynote-sessions.html"><span class="qlk-ico">🎤</span>Keynote Sessions</a>
+      <a class="qlk-link" href="special-sessions.html"><span class="qlk-ico">🗂️</span>Special Sessions</a>
+      <a class="qlk-link" href="call_for_papers.html"><span class="qlk-ico">📄</span>Call for Papers</a>
+      <a class="qlk-link" href="paper_submission.html"><span class="qlk-ico">📤</span>Paper Submission</a>
+      <a class="qlk-link" href="register.html"><span class="qlk-ico">📝</span>Registration</a>
+      <a class="qlk-link" href="call_for_papers.html#important-dates"><span class="qlk-ico">📅</span>Important Dates</a>
+      <a class="qlk-link" href="venue.html"><span class="qlk-ico">📍</span>Venue</a>
+      <a class="qlk-link" href="contact.html"><span class="qlk-ico">📞</span>Contact Us</a>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var overlay = document.getElementById('qlk-overlay');
+    var closeBtn = document.getElementById('qlk-close');
+    function openPopup() { overlay.classList.add('open'); }
+    function closePopup() { overlay.classList.remove('open'); }
+    closeBtn.addEventListener('click', closePopup);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });
+    window.addEventListener('load', function () { setTimeout(openPopup, 600); });
+  })();
+</script>
 </body>
 </html>
