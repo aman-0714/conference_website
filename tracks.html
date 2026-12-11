@@ -269,7 +269,7 @@
   .tk-item[open] summary::after { content: '\2212'; }
   .tk-label { flex-shrink: 0; background: #fbbf24; color: #0f172a; padding: 5px 12px; border-radius: 30px; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
   .tk-title { flex: 1; }
-  .tk-body { margin-top: 14px; background: #ffffff; border-radius: 18px; padding: 26px 28px; box-shadow: 0 16px 36px rgba(15,23,42,0.10); border: 1px solid #e2e8f0; animation: tkOpen .4s ease; }
+  .tk-body { margin-top: 14px; background: #ffffff; border-radius: 18px; padding: 26px 28px; box-shadow: 0 16px 36px rgba(15,23,42,0.10); border: 1px solid #e2e8f0; overflow: hidden; }
   .tk-photo { width: 100%; max-height: 300px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
   .tk-body h3 { font-size: 22px; color: #0f172a; margin-bottom: 12px; }
   .tk-body p { font-size: 16px; line-height: 1.8; color: #475569; margin-bottom: 10px; }
@@ -302,6 +302,37 @@
       });
     }, { threshold: 0.2 });
     items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+  /* Animated open/close for each track panel when its + / − is clicked */
+  (function () {
+    var EASE = 'cubic-bezier(.2,.7,.2,1)';
+    document.querySelectorAll('.tk-item').forEach(function (d) {
+      var summary = d.querySelector('summary');
+      var body = d.querySelector('.tk-body');
+      if (!summary || !body) { return; }
+      summary.addEventListener('click', function (e) {
+        e.preventDefault();
+        var cs = getComputedStyle(body);
+        var pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+        if (d.open) {
+          var closeH = body.clientHeight - pt - pb;
+          var out = body.animate([
+            { height: closeH + 'px', paddingTop: pt + 'px', paddingBottom: pb + 'px', opacity: 1, transform: 'translateY(0)' },
+            { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0, transform: 'translateY(-10px)' }
+          ], { duration: 380, easing: EASE });
+          out.onfinish = function () { d.open = false; };
+        } else {
+          d.open = true;
+          var openH = body.scrollHeight - pt - pb;
+          body.animate([
+            { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0, transform: 'translateY(-10px)' },
+            { height: openH + 'px', paddingTop: pt + 'px', paddingBottom: pb + 'px', opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 480, easing: EASE });
+        }
+      });
+    });
   })();
 </script>
 </body>
