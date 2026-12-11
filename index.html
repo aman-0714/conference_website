@@ -218,6 +218,140 @@
   }
 </style>
 
+<!-- LATEST UPDATES (dynamic, auto-scrolling list with controls) -->
+<section class="latest-updates">
+  <div class="lu-head-wrap">
+    <h2 class="lu-main-title">Latest <span>Updates</span></h2>
+    <p class="lu-sub">Announcements, notices and opportunities for IIPESS 2027.</p>
+  </div>
+
+  <div class="lu-panel">
+    <div class="lu-bar">
+      <div class="lu-bar-title"><span class="lu-bar-ico">📢</span> Latest Updates <span class="lu-live-dot"></span></div>
+      <div class="lu-controls">
+        <button type="button" id="lu-up" aria-label="Scroll up">&#8963;</button>
+        <button type="button" id="lu-pause" aria-label="Pause or play">&#10074;&#10074;</button>
+        <button type="button" id="lu-down" aria-label="Scroll down">&#8964;</button>
+      </div>
+    </div>
+    <ul class="lu-list" id="lu-list">
+        <li class="lu-item">
+          <span class="lu-ico">📢</span>
+          <span class="lu-date">Dec 2026</span>
+          <span class="lu-new">NEW</span>
+          <p class="lu-text">Notification to Authors – Paper submission guidelines released.</p>
+        </li>
+        <li class="lu-item">
+          <span class="lu-ico">💬</span>
+          <span class="lu-date">Dec 2026</span>
+          <span class="lu-new">NEW</span>
+          <p class="lu-text"><a href="https://chat.whatsapp.com/KwC0ePvpZrBB3JawDs8Cz8?s=qt&p=a&iam=2" target="_blank" rel="noopener">Official WhatsApp Group for Registered Authors is open. Join to receive important conference updates and announcements directly from the organisers.</a></p>
+        </li>
+        <li class="lu-item">
+          <span class="lu-ico">🗂️</span>
+          <span class="lu-date">Dec 2026</span>
+          <span class="lu-new">NEW</span>
+          <p class="lu-text"><a href="special-sessions.html">Special Session 1 approved: Emerging Technologies for Intelligent Electrified Transportation, Advanced Energy Storage, PV and Grid Integration. Special session submissions are now closed.</a></p>
+        </li>
+        <li class="lu-item">
+          <span class="lu-ico">🤝</span>
+          <span class="lu-date">Dec 2026</span>
+          <span class="lu-new">NEW</span>
+          <p class="lu-text"><a href="sponser.html">Looking for sponsors! Partner with IIPESS 2027 through our sponsorship and exhibitor opportunities.</a></p>
+        </li>
+        <li class="lu-item">
+          <span class="lu-ico">🗓️</span>
+          <span class="lu-date">Dec 2026</span>
+          <span class="lu-new-ph"></span>
+          
+          <p class="lu-text">Submission Deadline: 15th Dec 2026.</p>
+        </li>
+        <li class="lu-item">
+          <span class="lu-ico">📄</span>
+          <span class="lu-date">Aug 2026</span>
+          <span class="lu-new-ph"></span>
+          
+          <p class="lu-text"><a href="call_for_papers.html">Call for Papers is now OPEN for IIPESS 2027.</a></p>
+        </li>
+        <li class="lu-item">
+          <span class="lu-ico">🎤</span>
+          <span class="lu-date">Aug 2026</span>
+          <span class="lu-new-ph"></span>
+          
+          <p class="lu-text">Hybrid Conference (Online + Offline Participation).</p>
+        </li>
+        <li class="lu-item">
+          <span class="lu-ico">✅</span>
+          <span class="lu-date">Jun 2026</span>
+          <span class="lu-new-ph"></span>
+          
+          <p class="lu-text">Technical Co-Sponsorship from IEEE Industrial Electronics Society Approved!</p>
+        </li>
+    </ul>
+  </div>
+</section>
+
+<style id="lu-style">
+  .latest-updates { padding: 80px 8% 70px; background: linear-gradient(180deg, #f5f7fa 0%, #eef6f5 100%); text-align: center; }
+  .lu-main-title { font-size: 44px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .lu-main-title span { color: #0d9488; }
+  .lu-sub { color: #475569; font-size: 16px; margin-bottom: 36px; }
+  .lu-panel { max-width: 1000px; margin: 0 auto; border-radius: 22px; overflow: hidden; background: #ffffff; box-shadow: 0 24px 50px rgba(15,23,42,0.12); border: 1px solid #e2e8f0; text-align: left; }
+  .lu-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 26px; background: linear-gradient(135deg, #0a1423, #0c4a6e); color: #ffffff; }
+  .lu-bar-title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+  .lu-bar-ico { font-size: 20px; }
+  .lu-live-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); display: inline-block; }
+  .lu-controls { display: flex; gap: 8px; }
+  .lu-controls button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #ffffff; font-size: 14px; cursor: pointer; transition: background .2s; }
+  .lu-controls button:hover { background: #0d9488; }
+  .lu-list { list-style: none; margin: 0; padding: 0; height: 430px; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; }
+  .lu-item { display: grid; grid-template-columns: 44px 130px 58px 1fr; align-items: center; gap: 14px; padding: 18px 26px; border-bottom: 1px solid #eef2f6; transition: background .2s; }
+  .lu-item:hover { background: #f0fdfa; }
+  .lu-ico { width: 40px; height: 40px; border-radius: 50%; background: #0c4a6e; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .lu-date { font-size: 12px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 6px 10px; border-radius: 8px; text-align: center; white-space: nowrap; }
+  .lu-new { font-size: 11px; font-weight: 800; letter-spacing: .8px; color: #ffffff; background: #dc2626; padding: 5px 0; border-radius: 30px; text-align: center; }
+  .lu-new-ph { display: block; }
+  .lu-text { font-size: 15px; line-height: 1.6; color: #0f172a; font-weight: 600; margin: 0; }
+  .lu-text a { color: #0c4a6e; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
+  .lu-text a:hover { color: #0d9488; border-bottom-color: #0d9488; }
+  @media (max-width: 760px) {
+    .lu-item { grid-template-columns: 40px 1fr; }
+    .lu-date, .lu-new { justify-self: start; }
+    .lu-text { grid-column: 1 / -1; }
+    .lu-main-title { font-size: 32px; }
+  }
+</style>
+<script>
+  (function () {
+    var list = document.getElementById('lu-list');
+    var pauseBtn = document.getElementById('lu-pause');
+    if (!list) { return; }
+    var playing = true;
+    var timer = null;
+    function stepSize() {
+      var item = list.querySelector('.lu-item');
+      return item ? item.offsetHeight : 80;
+    }
+    function go(dir) {
+      var max = list.scrollHeight - list.clientHeight;
+      if (dir > 0 && list.scrollTop >= max - 2) { list.scrollTop = 0; return; }
+      if (dir < 0 && list.scrollTop <= 2) { list.scrollTop = max; return; }
+      list.scrollTop += dir * stepSize();
+    }
+    function start() { stop(); timer = setInterval(function () { if (!list.matches(':hover')) go(1); }, 3500); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function setPlaying(p) {
+      playing = p;
+      pauseBtn.innerHTML = p ? '&#10074;&#10074;' : '&#9654;';
+      if (p) { start(); } else { stop(); }
+    }
+    document.getElementById('lu-up').addEventListener('click', function () { go(-1); });
+    document.getElementById('lu-down').addEventListener('click', function () { go(1); });
+    pauseBtn.addEventListener('click', function () { setPlaying(!playing); });
+    start();
+  })();
+</script>
+
 <section class="organizers-section">
 
   <h2 class="organizers-heading">ORGANIZERS</h2>
@@ -365,140 +499,6 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
 </div>
 
 </section>
-
-<!-- LATEST UPDATES (dynamic, auto-scrolling list with controls) -->
-<section class="latest-updates">
-  <div class="lu-head-wrap">
-    <h2 class="lu-main-title">Latest <span>Updates</span></h2>
-    <p class="lu-sub">Announcements, notices and opportunities for IIPESS 2027.</p>
-  </div>
-
-  <div class="lu-panel">
-    <div class="lu-bar">
-      <div class="lu-bar-title"><span class="lu-bar-ico">📢</span> Latest Updates <span class="lu-live-dot"></span></div>
-      <div class="lu-controls">
-        <button type="button" id="lu-up" aria-label="Scroll up">&#8963;</button>
-        <button type="button" id="lu-pause" aria-label="Pause or play">&#10074;&#10074;</button>
-        <button type="button" id="lu-down" aria-label="Scroll down">&#8964;</button>
-      </div>
-    </div>
-    <ul class="lu-list" id="lu-list">
-        <li class="lu-item">
-          <span class="lu-ico">📢</span>
-          <span class="lu-date">Dec 2026</span>
-          <span class="lu-new">NEW</span>
-          <p class="lu-text">Notification to Authors – Paper submission guidelines released.</p>
-        </li>
-        <li class="lu-item">
-          <span class="lu-ico">💬</span>
-          <span class="lu-date">Dec 2026</span>
-          <span class="lu-new">NEW</span>
-          <p class="lu-text"><a href="https://chat.whatsapp.com/KwC0ePvpZrBB3JawDs8Cz8?s=qt&p=a&iam=2" target="_blank" rel="noopener">Official WhatsApp Group for Registered Authors is open. Join to receive important conference updates and announcements directly from the organisers.</a></p>
-        </li>
-        <li class="lu-item">
-          <span class="lu-ico">🗂️</span>
-          <span class="lu-date">Dec 2026</span>
-          <span class="lu-new">NEW</span>
-          <p class="lu-text"><a href="special-sessions.html">Special Session 1 approved: Emerging Technologies for Intelligent Electrified Transportation, Advanced Energy Storage, PV and Grid Integration. Special session submissions are now closed.</a></p>
-        </li>
-        <li class="lu-item">
-          <span class="lu-ico">🤝</span>
-          <span class="lu-date">Dec 2026</span>
-          <span class="lu-new">NEW</span>
-          <p class="lu-text"><a href="sponser.html">Looking for sponsors! Partner with IIPESS 2027 through our sponsorship and exhibitor opportunities.</a></p>
-        </li>
-        <li class="lu-item">
-          <span class="lu-ico">🗓️</span>
-          <span class="lu-date">Dec 2026</span>
-          <span class="lu-new-ph"></span>
-          
-          <p class="lu-text">Submission Deadline: 15th Dec 2026.</p>
-        </li>
-        <li class="lu-item">
-          <span class="lu-ico">📄</span>
-          <span class="lu-date">Aug 2026</span>
-          <span class="lu-new-ph"></span>
-          
-          <p class="lu-text"><a href="call_for_papers.html">Call for Papers is now OPEN for IIPESS 2027.</a></p>
-        </li>
-        <li class="lu-item">
-          <span class="lu-ico">🎤</span>
-          <span class="lu-date">Aug 2026</span>
-          <span class="lu-new-ph"></span>
-          
-          <p class="lu-text">Hybrid Conference (Online + Offline Participation).</p>
-        </li>
-        <li class="lu-item">
-          <span class="lu-ico">✅</span>
-          <span class="lu-date">Jun 2026</span>
-          <span class="lu-new-ph"></span>
-          
-          <p class="lu-text">Technical Co-Sponsorship from IEEE Industrial Electronics Society Approved!</p>
-        </li>
-    </ul>
-  </div>
-</section>
-
-<style id="lu-style">
-  .latest-updates { padding: 80px 8% 70px; background: linear-gradient(180deg, #f5f7fa 0%, #eef6f5 100%); text-align: center; }
-  .lu-main-title { font-size: 44px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .lu-main-title span { color: #0d9488; }
-  .lu-sub { color: #475569; font-size: 16px; margin-bottom: 36px; }
-  .lu-panel { max-width: 1000px; margin: 0 auto; border-radius: 22px; overflow: hidden; background: #ffffff; box-shadow: 0 24px 50px rgba(15,23,42,0.12); border: 1px solid #e2e8f0; text-align: left; }
-  .lu-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 26px; background: linear-gradient(135deg, #0a1423, #0c4a6e); color: #ffffff; }
-  .lu-bar-title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
-  .lu-bar-ico { font-size: 20px; }
-  .lu-live-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); display: inline-block; }
-  .lu-controls { display: flex; gap: 8px; }
-  .lu-controls button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #ffffff; font-size: 14px; cursor: pointer; transition: background .2s; }
-  .lu-controls button:hover { background: #0d9488; }
-  .lu-list { list-style: none; margin: 0; padding: 0; height: 430px; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; }
-  .lu-item { display: grid; grid-template-columns: 44px 130px 58px 1fr; align-items: center; gap: 14px; padding: 18px 26px; border-bottom: 1px solid #eef2f6; transition: background .2s; }
-  .lu-item:hover { background: #f0fdfa; }
-  .lu-ico { width: 40px; height: 40px; border-radius: 50%; background: #0c4a6e; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 17px; }
-  .lu-date { font-size: 12px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 6px 10px; border-radius: 8px; text-align: center; white-space: nowrap; }
-  .lu-new { font-size: 11px; font-weight: 800; letter-spacing: .8px; color: #ffffff; background: #dc2626; padding: 5px 0; border-radius: 30px; text-align: center; }
-  .lu-new-ph { display: block; }
-  .lu-text { font-size: 15px; line-height: 1.6; color: #0f172a; font-weight: 600; margin: 0; }
-  .lu-text a { color: #0c4a6e; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
-  .lu-text a:hover { color: #0d9488; border-bottom-color: #0d9488; }
-  @media (max-width: 760px) {
-    .lu-item { grid-template-columns: 40px 1fr; }
-    .lu-date, .lu-new { justify-self: start; }
-    .lu-text { grid-column: 1 / -1; }
-    .lu-main-title { font-size: 32px; }
-  }
-</style>
-<script>
-  (function () {
-    var list = document.getElementById('lu-list');
-    var pauseBtn = document.getElementById('lu-pause');
-    if (!list) { return; }
-    var playing = true;
-    var timer = null;
-    function stepSize() {
-      var item = list.querySelector('.lu-item');
-      return item ? item.offsetHeight : 80;
-    }
-    function go(dir) {
-      var max = list.scrollHeight - list.clientHeight;
-      if (dir > 0 && list.scrollTop >= max - 2) { list.scrollTop = 0; return; }
-      if (dir < 0 && list.scrollTop <= 2) { list.scrollTop = max; return; }
-      list.scrollTop += dir * stepSize();
-    }
-    function start() { stop(); timer = setInterval(function () { if (!list.matches(':hover')) go(1); }, 3500); }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function setPlaying(p) {
-      playing = p;
-      pauseBtn.innerHTML = p ? '&#10074;&#10074;' : '&#9654;';
-      if (p) { start(); } else { stop(); }
-    }
-    document.getElementById('lu-up').addEventListener('click', function () { go(-1); });
-    document.getElementById('lu-down').addEventListener('click', function () { go(1); });
-    pauseBtn.addEventListener('click', function () { setPlaying(!playing); });
-    start();
-  })();
-</script>
 
 <!-- ================= SUBMIT CTA SECTION ================= -->
 
@@ -685,5 +685,16 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
     targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   })();
 </script>
+<style id="uniform-boxes">
+  /* One width for every boxed block on the home page */
+  .wa-card, .lu-panel, .welcome-message, .dept-fullwidth { max-width: 1200px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+  .welcome-message { background: #ffffff; border-radius: 22px; padding: 40px 48px; box-shadow: 0 20px 44px rgba(15,23,42,0.10); border: 1px solid #e2e8f0; }
+  .dept-fullwidth { background: #ffffff; border-radius: 22px; padding: 44px 48px; box-shadow: 0 20px 44px rgba(15,23,42,0.10); border: 1px solid #e2e8f0; }
+  .dept-fullwidth .dept-block { margin-top: 0; }
+  .welcome-message p { font-size: 17px; line-height: 1.8; color: #334155; }
+  @media (max-width: 800px) {
+    .welcome-message, .dept-fullwidth { padding: 28px 22px; }
+  }
+</style>
 </body>
 </html>
