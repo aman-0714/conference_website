@@ -317,6 +317,36 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
 
 </section>
 
+<!-- WHATSAPP GROUP FOR REGISTERED AUTHORS -->
+<section class="wa-section">
+  <div class="wa-card">
+    <div class="wa-text">
+      <span class="wa-tag">Announcement</span>
+      <h2>WhatsApp Group for Registered Authors</h2>
+      <p>The official IIPESS 2027 WhatsApp group for registered authors. Join to receive important conference updates and announcements directly from the organisers.</p>
+      <p class="wa-note">Scan the QR code with the WhatsApp camera to join.</p>
+    </div>
+    <div class="wa-qr">
+      <img src="whatsapp-group-qr.jpg" alt="QR code to join the IIPESS 2027 WhatsApp group for registered authors">
+    </div>
+  </div>
+</section>
+<style id="wa-style">
+  .wa-section { padding: 60px 8%; background: #f5f7fa; }
+  .wa-card { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 40px 44px; border-radius: 26px; background: linear-gradient(135deg, #0c4a6e 0%, #0d9488 60%, #115e59 100%); box-shadow: 0 24px 50px rgba(12,74,110,0.25); color: #ffffff; }
+  .wa-text { flex: 1; }
+  .wa-tag { display: inline-block; background: #fbbf24; color: #0f172a; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 30px; margin-bottom: 14px; }
+  .wa-text h2 { color: #ffffff; font-size: 30px; font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
+  .wa-text p { color: #e0f2f1; font-size: 16px; line-height: 1.7; margin-bottom: 10px; }
+  .wa-text .wa-note { font-weight: 600; color: #ffffff; }
+  .wa-qr { flex-shrink: 0; background: #ffffff; padding: 14px; border-radius: 20px; box-shadow: 0 14px 30px rgba(0,0,0,0.25); }
+  .wa-qr img { display: block; width: 210px; height: auto; border-radius: 10px; }
+  @media (max-width: 800px) {
+    .wa-card { flex-direction: column; text-align: center; padding: 32px 24px; }
+    .wa-text h2 { font-size: 24px; }
+  }
+</style>
+
 <!-- News Section -->
 
 <div class="news-section">
@@ -540,12 +570,8 @@ The <strong>International Conference on Intelligent Power, Energy and Sustainabl
   .submit-cta a, .submit-btn { transition: transform .25s ease, box-shadow .25s ease; }
   .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(13,148,136,0.35); }
 
-  /* Shimmer on the main headline words */
-  .intl-highlight { background: linear-gradient(90deg, #fbbf24, #5eead4, #fbbf24); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; }
-  @keyframes shimmer { to { background-position: 200% center; } }
-
   @media (prefers-reduced-motion: reduce) {
-    .hero-content > *, .intl-highlight, .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    .hero-content > *, .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
   }
 </style>
 <script>
