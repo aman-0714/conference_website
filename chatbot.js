@@ -124,8 +124,29 @@
     return found;
   }
 
+  // Topics that open a whole section of a page.
+  var SECTIONS = [
+    { keys: ['chief organising secretary', 'chief organizing secretary', 'chief organising secretaries', 'chief organizing secretaries', 'chief secretary', 'chief secretaries'],
+      text: 'The Chief Organising Secretaries are listed on the homepage. Opening that section now.',
+      page: 'index.html#chief-secretaries' }
+  ];
+
+  function findSection(text) {
+    var found = null, foundLen = 0;
+    SECTIONS.forEach(function (s) {
+      s.keys.forEach(function (k) {
+        if (text.indexOf(' ' + k + ' ') !== -1 && k.length > foundLen) { found = s; foundLen = k.length; }
+      });
+    });
+    return found;
+  }
+
   function answer(q) {
     var text = normalise(q);
+    var section = findSection(text);
+    if (section) {
+      return { text: section.text, links: [{ label: 'Chief Organising Secretaries', href: section.page }], navigate: section.page };
+    }
     var person = findPerson(text);
     if (person) {
       return {
