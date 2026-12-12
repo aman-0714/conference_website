@@ -103,8 +103,37 @@
     return (' ' + t.toLowerCase().replace(/[^a-z0-9&\-\s]/g, ' ').replace(/\s+/g, ' ') + ' ');
   }
 
+  // People shown on the site: typing their name opens their card.
+  var PEOPLE = [
+    { name: 'Dr. Madan Kumar Das', keys: ['madan kumar das', 'madan kumar', 'madan das'], page: 'index.html#chief-secretaries', role: 'Chief Organising Secretary' },
+    { name: 'Dr. Gagandeep Singh Dua', keys: ['gagandeep singh dua', 'gagandeep dua', 'gagandeep singh'], page: 'index.html#chief-secretaries', role: 'Chief Organising Secretary' },
+    { name: 'Dr. Bidyut Mahato', keys: ['bidyut mahato', 'bidyut'], page: 'special-sessions.html#session-chairs', role: 'Session Chair / Organiser' },
+    { name: 'Dr. Sudhanshu Mittal', keys: ['sudhanshu mittal', 'sudhanshu'], page: 'special-sessions.html#session-chairs', role: 'Session Chair / Organiser' },
+    { name: 'Dr. Lalit Agarwal', keys: ['lalit agarwal', 'lalit agrawal'], page: 'special-sessions.html#session-chairs', role: 'Session Chair / Organiser' },
+    { name: 'Dr. Manjeet Singh', keys: ['manjeet singh'], page: 'special-sessions.html#session-chairs', role: 'Session Chair / Organiser' },
+    { name: 'Dr. Parusharamulu Buduma', keys: ['parusharamulu buduma', 'parusharamulu'], page: 'special-sessions.html#session-chairs', role: 'Session Chair / Organiser' }
+  ];
+
+  function findPerson(text) {
+    var found = null, foundLen = 0;
+    PEOPLE.forEach(function (p) {
+      p.keys.forEach(function (k) {
+        if (text.indexOf(' ' + k + ' ') !== -1 && k.length > foundLen) { found = p; foundLen = k.length; }
+      });
+    });
+    return found;
+  }
+
   function answer(q) {
     var text = normalise(q);
+    var person = findPerson(text);
+    if (person) {
+      return {
+        text: person.name + ' (' + person.role + '). Opening their profile now.',
+        links: [{ label: person.name, href: person.page }],
+        navigate: person.page
+      };
+    }
     var best = null, bestScore = 0;
     KB.forEach(function (entry) {
       var score = 0;
@@ -206,7 +235,23 @@
     if (!q) return;
     addMsg(q, 'user');
     var r = answer(q);
-    setTimeout(function () { addMsg(r.text, 'bot', r.links); }, 250);
+    setTimeout(function () {
+      addMsg(r.text, 'bot', r.links);
+      if (r.navigate) openTarget(r.navigate);
+    }, 250);
+  }
+
+  // Open a person's card: scroll to it if this page holds it, otherwise go to its page.
+  function openTarget(target) {
+    var parts = target.split('#');
+    var file = parts[0], anchor = parts[1];
+    var current = window.location.pathname.split('/').pop() || 'index.html';
+    if (current === file) {
+      var el = document.getElementById(anchor);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      return;
+    }
+    setTimeout(function () { window.location.href = target; }, 900);
   }
 
   ['Important dates', 'Submit a paper', 'Registration fees', 'Tracks', 'Venue', 'Contact'].forEach(function (c) {
