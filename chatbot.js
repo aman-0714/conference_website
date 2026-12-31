@@ -15,7 +15,7 @@
       answer: 'IIPESS 2027 is a hybrid conference. You can attend in person at NIT Jalandhar or participate online.',
       links: [{ label: 'Venue', href: 'venue.html' }, { label: 'Registration', href: 'register.html' }] },
     { keys: ['date', 'dates', 'when', 'deadline', 'important date', 'schedule', 'last date', 'submission deadline'],
-      answer: 'Key dates: paper submission opens 14 Aug 2026 and closes 31 Dec 2026 (changed from 15 Dec 2026). Acceptance notification is 3 Jan 2027 (changed from 25 Dec 2026), final manuscript is due 15 Jan 2027, and the conference runs 26 to 28 March 2027.',
+      answer: 'Key dates: paper submission opens 14 Aug 2026 and closes 31 Dec 2026 (changed from 15 Dec 2026). Acceptance notification is 10–15 Jan 2027 (changed from 25 Dec 2026), final manuscript is due 15 Jan 2027, and the conference runs 26 to 28 March 2027.',
       links: [{ label: 'Important Dates', href: 'call_for_papers.html' }] },
     { keys: ['submit', 'submission', 'paper', 'upload', 'manuscript', 'send paper', 'how to submit'],
       answer: 'To submit a paper, go to the Paper Submission page. Please read the Author Guidelines first for the format and template.',
